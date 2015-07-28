@@ -1,12 +1,10 @@
----------------------------------------------
- RESUMEN INSTALACIÓN TOMCAT + SOAP       
+# RESUMEN INSTALACIÓN TOMCAT + SOAP       
+
  Info obtenida de:                           
  http://www.soapuser.com                 
----------------------------------------------
 
----------------------------------------------
+
 # AL GRANO (si todo va bien)
----------------------------------------------
 
 - Extraer la carpeta soap.rar en c:\soap  
 - Abrir Eclipse. Cerrar todos los proyectos.
@@ -57,32 +55,31 @@
 
     - Ejecutarlo
 
-
 -----------------------------------------------------------------------
+
 # SI AL GRANO NO VA BIEN, ESTO ES LO QUE SE DEBE IR COMPROBANDO    
------------------------------------------------------------------------
 
----------------------------------------------
 ## PARTE SERVIDORA: INSTALACIÓN DE TOMCAT  --
----------------------------------------------
 
 - Crear carpeta vacía c:/soap
 
-- apuntar JAVA_HOME al jdk, debería ser C:\jdk1.3.1 
+- apuntar JAVA_HOME al jdk, debería ser `C:\jdk1.3.1`
 En mi caso es C:\j2sdk1.4.2_16
 
 - Instalar tomcat (rutas sin espacios en blanco) en:
-C:\soap\jakarta-tomcat-3.2.4
+`C:\soap\jakarta-tomcat-3.2.4`
 
 (Para dicha tarea se baja la última version binaria de 3.2 desde 
 http://archive.apache.org/dist/tomcat/tomcat-3/archive/v3.2.4/bin/
 
 - Crear el siguiente fichero: MyStartup.bat
-C:\soap\jakarta-tomcat-3.2.4\bin\MyStartup.bat
+`C:\soap\jakarta-tomcat-3.2.4\bin\MyStartup.bat`
 
+```
 set JAVA_HOME=C:\j2sdk1.4.2_16
 set TOMCAT_HOME=C:\soap\jakarta-tomcat-3.2.4
 %TOMCAT_HOME%\bin\startup.bat
+```
 
 - Ejecutar MyStartup.bat
 
@@ -118,6 +115,7 @@ http://localhost:8080/examples/servlets/index.html
 - Dar acceso a tomcat al SOAP haciendo lo siguiente:
  * Modificar MyStartup.bat dejandolo asi:
 
+```
 set JAVA_HOME=C:\j2sdk1.4.2_16
 set TOMCAT_HOME=C:\soap\jakarta-tomcat-3.2.4
 set CLASSPATH=C:\soap\tools\soap-2_2\lib\soap.jar
@@ -125,12 +123,16 @@ set CLASSPATH=%CLASSPATH%;C:\soap\tools\javamail-1.2\mail.jar
 set CLASSPATH=%CLASSPATH%;C:\soap\tools\jaf-1.0.2\activation.jar
 set CLASSPATH=%CLASSPATH%;C:\soap\tools\xerces-1_2_3\xerces.jar
 %TOMCAT_HOME%\bin\startup.bat
+```
 
  * IMPORTANTE: HAY QUE MODIFICAR tomcat.bat para que tome primero xerces.jar en vez de parser.jar
   Donde pone: 
+
+```
   set CP=%CP%;%CLASSPATH%
   hay que poner:
   set CP=%CLASSPATH%;%CP%
+```
 
 - Reiniciar tomcat, invocando:
   shutdown.bat
@@ -154,7 +156,7 @@ set CLASSPATH=%CLASSPATH%;C:\soap\tools\xerces-1_2_3\xerces.jar
 -----------------------------------------------
 
 - Para ver los servicios desplegados, ver este fichero (sólo existe si ya hay servicios deplegados):
-C:\soap\jakarta-tomcat-3.2.4\webapps\soap\DeployedServices.ds
+`C:\soap\jakarta-tomcat-3.2.4\webapps\soap\DeployedServices.ds`
 
 - Hay 2 maneras de hacer el despliegue:
  1.) Manual: 
@@ -169,6 +171,7 @@ C:\soap\jakarta-tomcat-3.2.4\webapps\soap\DeployedServices.ds
      DeploymentDescriptor.xml
    - Creamos el script del despligue: MyDeployer.bat
 
+```
 set JAVA_HOME=C:\j2sdk1.4.2_16
 set CLASSPATH=C:\soap\tools\soap-2_2\lib\soap.jar
 set CLASSPATH=%CLASSPATH%;C:\soap\tools\javamail-1.2\mail.jar
@@ -176,6 +179,7 @@ set CLASSPATH=%CLASSPATH%;C:\soap\tools\jaf-1.0.2\activation.jar
 set CLASSPATH=%CLASSPATH%;C:\soap\tools\xerces-1_2_3\xerces.jar
 java org.apache.soap.server.ServiceManagerClient http://localhost:8080/soap/servlet/rpcrouter deploy %1
 pause
+```
 
    - Dejamos MyDeployer.bat en la siguiente ruta:
      C:\soap\tools\soap-2_2\MyDeployer.bat
@@ -202,6 +206,7 @@ pause
 
 - Para comprobar el servicio creado hacemos el siguiente script (carga los classpath y ejecuta el java)
 
+```
 set CLASSPATH=C:\soap\tools\soap-2_2\lib\soap.jar
 set CLASSPATH=%CLASSPATH%;C:\soap\tools\javamail-1.2\mail.jar
 set CLASSPATH=%CLASSPATH%;C:\soap\tools\jaf-1.0.2\activation.jar
@@ -209,6 +214,7 @@ set CLASSPATH=%CLASSPATH%;C:\soap\tools\xerces-1_2_3\xerces.jar
 set CLASSPATH=%CLASSPATH%;C:\soap\tools\soap-2_2
 java samples.addressbook.GetAddress http://localhost:8080/soap/servlet/rpcrouter "John B. Good"
 pause
+```
 
 - Guardamos el script en la siguiente ruta:
 C:\soap\tools\soap-2_2\getAddress.bat
@@ -237,13 +243,16 @@ Esta incluido en soap.jar
 
 Win32 script : tunnel.bat (C:\soap\tools\soap-2_2\tunnel.bat)
 
+```
   set CLASSPATH=C:\soap\soap-2_2\lib\soap.jar
   java org.apache.soap.util.net.TcpTunnelGui 5555 localhost 8080
+```
 
 - Al ejecutar un servicio, en vez de madar la info al 8080, ahora lo mandamos al 5555 para poder espiarlo con el tunel
 
 Win32 script : getaddress.bat
 
+```
 set CLASSPATH=C:\soap\tools\soap-2_2\lib\soap.jar
 set CLASSPATH=%CLASSPATH%;C:\soap\tools\javamail-1.2\mail.jar
 set CLASSPATH=%CLASSPATH%;C:\soap\tools\jaf-1.0.2\activation.jar
@@ -251,31 +260,36 @@ set CLASSPATH=%CLASSPATH%;C:\soap\tools\xerces-1_2_3\xerces.jar
 set CLASSPATH=%CLASSPATH%;C:\soap\tools\soap-2_2
 java samples.addressbook.GetAddress http://localhost:5555/soap/servlet/rpcrouter "John B. Good"
 pause
+```
 
 - Ahora al ejecutar un servicio contra el puerto 5555 (si previamente hemos ejecutado el tunel) saldrán dos ventanas: una con los request y otra con los response
 
 
 -----------------------------------------------------
 ### ESCRIBIR NUESTROS PROPIOS WEBSERVICE 
-###            usando ECLIPSE
-### EJEMPLO: Quotation Database Service  
-###        C:\soap\soapuser-1.0          
+            usando ECLIPSE
+ EJEMPLO: Quotation Database Service  
+       C:\soap\soapuser-1.0          
 -----------------------------------------------------
 
 
-- 3 Métodos: 
-
+- 3 Métodos:
+ 
+```
   Quotation[] getAllQuotations ( );
   String[] getQuotationsByAuthor ( String author );
   void submitQuotation ( String author, String text );
+```
 
 - Tipo Dato:
 
+```
   Quotation
   {
        String author;
        String text;
   }
+```
 
 - Abrir Eclipse: 
   - Nuevo Proyecto de Java: 
@@ -311,15 +325,15 @@ pause
 
 -------------------------------------------------------
 ### ESCRIBIR UN DEPLOYMENT DESCRIPTOR       
-###    (Descriptor de Despliegue)          
-###      DeploymentDescriptor.xml          
+    (Descriptor de Despliegue)          
+      DeploymentDescriptor.xml          
 -------------------------------------------------------
 
 Ruta:
 /SOAP/com/soapuser/soap/server/exchangeAgency/DeploymentDescriptor.xml
 
 
-
+```
 <isd:service xmlns:isd="http://xml.apache.org/xml-soap/deployment"
                id="urn:QuotationService">
 
@@ -342,7 +356,7 @@ Ruta:
       </isd:mappings>
 
 </isd:service>
-
+```
 
 
 
@@ -380,6 +394,7 @@ C:\soap\jakarta-tomcat-3.2.4\conf\server.xml
 
 Se añade un nodo Context dentro de <ContextManager> (al final del fichero):
 
+```
 ...
 	<Context path="/quotation"
                  docBase="C:/soap/soapuser-1.0/src/com/soapuser/soap/server/quotation"
@@ -391,6 +406,7 @@ Se añade un nodo Context dentro de <ContextManager> (al final del fichero):
 
     </ContextManager>
 </Server>
+```
 
 - Comprobar la ruta de la BBDD XML en:
 soap\soapuser-1.0\src\com\soapuser\soap\server\quotation\web-inf\web.xml
