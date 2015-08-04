@@ -57,7 +57,7 @@
 
 -----------------------------------------------------------------------
 
-## SI AL GRANO NO VA BIEN, ESTO ES LO QUE SE DEBE IR COMPROBANDO    
+#### SI AL GRANO NO VA BIEN, ESTO ES LO QUE SE DEBE IR COMPROBANDO    
 
 #### PARTE SERVIDORA: INSTALACIÓN DE TOMCAT  --
 
@@ -69,17 +69,17 @@ En mi caso es C:\j2sdk1.4.2_16
 - Instalar tomcat (rutas sin espacios en blanco) en:
 `C:\soap\jakarta-tomcat-3.2.4`
 
-(Para dicha tarea se baja la última version binaria de 3.2 desde 
-http://archive.apache.org/dist/tomcat/tomcat-3/archive/v3.2.4/bin/
+  (Para dicha tarea se baja la última version binaria de 3.2 desde 
+  http://archive.apache.org/dist/tomcat/tomcat-3/archive/v3.2.4/bin/
 
 - Crear el siguiente fichero: MyStartup.bat
 `C:\soap\jakarta-tomcat-3.2.4\bin\MyStartup.bat`
 
-```
-set JAVA_HOME=C:\j2sdk1.4.2_16
-set TOMCAT_HOME=C:\soap\jakarta-tomcat-3.2.4
-%TOMCAT_HOME%\bin\startup.bat
-```
+  ```
+  set JAVA_HOME=C:\j2sdk1.4.2_16
+  set TOMCAT_HOME=C:\soap\jakarta-tomcat-3.2.4
+  %TOMCAT_HOME%\bin\startup.bat
+  ```
 
 - Ejecutar MyStartup.bat
 
@@ -115,24 +115,24 @@ http://localhost:8080/examples/servlets/index.html
 - Dar acceso a tomcat al SOAP haciendo lo siguiente:
  * Modificar MyStartup.bat dejandolo asi:
 
-```
-set JAVA_HOME=C:\j2sdk1.4.2_16
-set TOMCAT_HOME=C:\soap\jakarta-tomcat-3.2.4
-set CLASSPATH=C:\soap\tools\soap-2_2\lib\soap.jar
-set CLASSPATH=%CLASSPATH%;C:\soap\tools\javamail-1.2\mail.jar
-set CLASSPATH=%CLASSPATH%;C:\soap\tools\jaf-1.0.2\activation.jar
-set CLASSPATH=%CLASSPATH%;C:\soap\tools\xerces-1_2_3\xerces.jar
-%TOMCAT_HOME%\bin\startup.bat
-```
+  ```
+  set JAVA_HOME=C:\j2sdk1.4.2_16
+  set TOMCAT_HOME=C:\soap\jakarta-tomcat-3.2.4
+  set CLASSPATH=C:\soap\tools\soap-2_2\lib\soap.jar
+  set CLASSPATH=%CLASSPATH%;C:\soap\tools\javamail-1.2\mail.jar
+  set CLASSPATH=%CLASSPATH%;C:\soap\tools\jaf-1.0.2\activation.jar
+  set CLASSPATH=%CLASSPATH%;C:\soap\tools\xerces-1_2_3\xerces.jar
+  %TOMCAT_HOME%\bin\startup.bat
+  ```
 
  * IMPORTANTE: HAY QUE MODIFICAR tomcat.bat para que tome primero xerces.jar en vez de parser.jar
   Donde pone: 
 
-```
+  ```
   set CP=%CP%;%CLASSPATH%
   hay que poner:
   set CP=%CLASSPATH%;%CP%
-```
+  ```
 
 - Reiniciar tomcat, invocando:
   shutdown.bat
@@ -141,7 +141,7 @@ set CLASSPATH=%CLASSPATH%;C:\soap\tools\xerces-1_2_3\xerces.jar
 - Comprobar que en la consola sale lo siguiente: 
     ContextManager: Adding context Ctx( /soap )
 
-- Comprobar en el navegador:
+- Comprobar en el navegador:  
 	http://localhost:8080/soap/servlet/rpcrouter
 
 		Debe salir el siguiente mensaje:
@@ -171,15 +171,15 @@ set CLASSPATH=%CLASSPATH%;C:\soap\tools\xerces-1_2_3\xerces.jar
      DeploymentDescriptor.xml
    - Creamos el script del despligue: MyDeployer.bat
 
-```
-set JAVA_HOME=C:\j2sdk1.4.2_16
-set CLASSPATH=C:\soap\tools\soap-2_2\lib\soap.jar
-set CLASSPATH=%CLASSPATH%;C:\soap\tools\javamail-1.2\mail.jar
-set CLASSPATH=%CLASSPATH%;C:\soap\tools\jaf-1.0.2\activation.jar
-set CLASSPATH=%CLASSPATH%;C:\soap\tools\xerces-1_2_3\xerces.jar
-java org.apache.soap.server.ServiceManagerClient http://localhost:8080/soap/servlet/rpcrouter deploy %1
-pause
-```
+  ```
+  set JAVA_HOME=C:\j2sdk1.4.2_16
+  set CLASSPATH=C:\soap\tools\soap-2_2\lib\soap.jar
+  set CLASSPATH=%CLASSPATH%;C:\soap\tools\javamail-1.2\mail.jar
+  set CLASSPATH=%CLASSPATH%;C:\soap\tools\jaf-1.0.2\activation.jar
+  set CLASSPATH=%CLASSPATH%;C:\soap\tools\xerces-1_2_3\xerces.jar
+  java org.apache.soap.server.ServiceManagerClient http://localhost:8080/soap/servlet/rpcrouter deploy %1
+  pause
+  ```
 
    - Dejamos MyDeployer.bat en la siguiente ruta:
      C:\soap\tools\soap-2_2\MyDeployer.bat
@@ -190,9 +190,10 @@ pause
 
    - Ejecutar el script de despligue:
 
-> cd C:\soap\tools\soap-2_2
-> MyDeployer.bat C:\soap\tools\soap-2_2\samples\addressbook\DeploymentDescriptor.xml
-
+      ```
+      cd C:\soap\tools\soap-2_2
+      MyDeployer.bat C:\soap\tools\soap-2_2\samples\addressbook\DeploymentDescriptor.xml
+      ```
    - Ahora todos los servios del addressbook estan inluidos en el urn:AddressFetcher
    - Para verlo ir a la siguiente pagina:
      http://localhost:8080/soap/admin/index.html
@@ -206,70 +207,72 @@ pause
 
 - Para comprobar el servicio creado hacemos el siguiente script (carga los classpath y ejecuta el java)
 
-```
-set CLASSPATH=C:\soap\tools\soap-2_2\lib\soap.jar
-set CLASSPATH=%CLASSPATH%;C:\soap\tools\javamail-1.2\mail.jar
-set CLASSPATH=%CLASSPATH%;C:\soap\tools\jaf-1.0.2\activation.jar
-set CLASSPATH=%CLASSPATH%;C:\soap\tools\xerces-1_2_3\xerces.jar
-set CLASSPATH=%CLASSPATH%;C:\soap\tools\soap-2_2
-java samples.addressbook.GetAddress http://localhost:8080/soap/servlet/rpcrouter "John B. Good"
-pause
-```
+  ```
+  set CLASSPATH=C:\soap\tools\soap-2_2\lib\soap.jar
+  set CLASSPATH=%CLASSPATH%;C:\soap\tools\javamail-1.2\mail.jar
+  set CLASSPATH=%CLASSPATH%;C:\soap\tools\jaf-1.0.2\activation.jar
+  set CLASSPATH=%CLASSPATH%;C:\soap\tools\xerces-1_2_3\xerces.jar
+  set CLASSPATH=%CLASSPATH%;C:\soap\tools\soap-2_2
+  java samples.addressbook.GetAddress http://localhost:8080/soap/servlet/rpcrouter "John B. Good"
+  pause
+  ```
 
 - Guardamos el script en la siguiente ruta:
-C:\soap\tools\soap-2_2\getAddress.bat
+
+  C:\soap\tools\soap-2_2\getAddress.bat
 
 - Lo ejecutamos:
 
-> cd C:\soap\tools\soap-2_2
-> getAddress.bat
-
+   ```
+   cd C:\soap\tools\soap-2_2
+   getAddress.bat
+   ```
 
 Si todo ha ido correctamente nos debe devolver lo siguiente:
 
-123 Main Street
-Anytown, NY 12345
-(123) 456-7890
+  ```
+  123 Main Street
+  Anytown, NY 12345
+  (123) 456-7890
+  ```
 
 
 -------------------------------------------------------
 ###### INSTALACIÓN DE TcpTunnelGui
 -------------------------------------------------------
 
-Esta utilidad sirve para "espiar" lo que se manda y recibe desde/hacie el servidor/cliente
-Esta incluido en soap.jar
+- Esta utilidad sirve para "espiar" lo que se manda y recibe desde/hacie el servidor/cliente
+  Esta incluido en soap.jar
 
 - Creamos un tunel que escucha el puerto 5555 y lo redireccione al 8080:
 
-Win32 script : tunnel.bat (C:\soap\tools\soap-2_2\tunnel.bat)
+  Win32 script : tunnel.bat (C:\soap\tools\soap-2_2\tunnel.bat)
 
-```
+  ```
   set CLASSPATH=C:\soap\soap-2_2\lib\soap.jar
   java org.apache.soap.util.net.TcpTunnelGui 5555 localhost 8080
-```
+  ```
 
 - Al ejecutar un servicio, en vez de madar la info al 8080, ahora lo mandamos al 5555 para poder espiarlo con el tunel
 
-Win32 script : getaddress.bat
+  Win32 script : getaddress.bat
 
-```
-set CLASSPATH=C:\soap\tools\soap-2_2\lib\soap.jar
-set CLASSPATH=%CLASSPATH%;C:\soap\tools\javamail-1.2\mail.jar
-set CLASSPATH=%CLASSPATH%;C:\soap\tools\jaf-1.0.2\activation.jar
-set CLASSPATH=%CLASSPATH%;C:\soap\tools\xerces-1_2_3\xerces.jar
-set CLASSPATH=%CLASSPATH%;C:\soap\tools\soap-2_2
-java samples.addressbook.GetAddress http://localhost:5555/soap/servlet/rpcrouter "John B. Good"
-pause
-```
+  ```
+  set CLASSPATH=C:\soap\tools\soap-2_2\lib\soap.jar
+  set CLASSPATH=%CLASSPATH%;C:\soap\tools\javamail-1.2\mail.jar
+  set CLASSPATH=%CLASSPATH%;C:\soap\tools\jaf-1.0.2\activation.jar
+  set CLASSPATH=%CLASSPATH%;C:\soap\tools\xerces-1_2_3\xerces.jar
+  set CLASSPATH=%CLASSPATH%;C:\soap\tools\soap-2_2
+  java samples.addressbook.GetAddress http://localhost:5555/soap/servlet/rpcrouter "John B. Good"
+  pause
+  ```
 
 - Ahora al ejecutar un servicio contra el puerto 5555 (si previamente hemos ejecutado el tunel) saldrán dos ventanas: una con los request y otra con los response
 
 
 -----------------------------------------------------
-###### ESCRIBIR NUESTROS PROPIOS WEBSERVICE 
-            usando ECLIPSE
- EJEMPLO: Quotation Database Service  
-       C:\soap\soapuser-1.0          
+###### ESCRIBIR NUESTROS PROPIOS WEBSERVICE usando ECLIPSE
+ EJEMPLO: Quotation Database Service `C:\soap\soapuser-1.0`         
 -----------------------------------------------------
 
 
@@ -330,7 +333,7 @@ pause
 -------------------------------------------------------
 
 Ruta:
-/SOAP/com/soapuser/soap/server/exchangeAgency/DeploymentDescriptor.xml
+`/SOAP/com/soapuser/soap/server/exchangeAgency/DeploymentDescriptor.xml`
 
 
 ```
@@ -359,7 +362,7 @@ Ruta:
 ```
 
 
-
+donde:
 
 
     * id="urn:QuotationService" : This is where you specify the URN of the service. You can choose any URN - but it will need to be made known to the client.
@@ -386,11 +389,13 @@ Ruta:
 
 
 -------------------------------------------------------------------
-########  Arrancar Tomcat desde Eclipse                              
+
+########  Arrancar Tomcat desde Eclipse             
+                 
 -------------------------------------------------------------------
 
 - Hay que añadir el deploy del servicio (el servlet) en tomcat modificando el siguiente fichero:
-C:\soap\jakarta-tomcat-3.2.4\conf\server.xml
+  `C:\soap\jakarta-tomcat-3.2.4\conf\server.xml`
 
 Se añade un nodo Context dentro de <ContextManager> (al final del fichero):
 
@@ -411,63 +416,65 @@ Se añade un nodo Context dentro de <ContextManager> (al final del fichero):
 - Comprobar la ruta de la BBDD XML en:
 soap\soapuser-1.0\src\com\soapuser\soap\server\quotation\web-inf\web.xml
 
-- Para arrancar Tomcat desde Eclipse:
-  Open Run Dialogue ...
-  Java Application
-  Pestaña Main:
-    Proyect : SOAP
-    Main Class: org.apache.tomcat.startup.Tomcat
-  Pestaña Arguments:
-     -Dtomcat.home="C:\soap\jakarta-tomcat-3.2.4"
-  Pestaña JRE: 1.4.2
-- Arrancarlo desde Eclipse. Debe salir en la consola:
-  2001-07-24 01:18:15 - ContextManager: Adding context Ctx( /quotation )
+- Para arrancar Tomcat desde Eclipse:  
+  Open Run Dialogue ...  
+  Java Application  
+  Pestaña Main:  
+    Proyect : SOAP  
+    Main Class: org.apache.tomcat.startup.Tomcat  
+  Pestaña Arguments:  
+     -Dtomcat.home="C:\soap\jakarta-tomcat-3.2.4"  
+  Pestaña JRE: 1.4.2  
+- Arrancarlo desde Eclipse. Debe salir en la consola:  
+  2001-07-24 01:18:15 - ContextManager: Adding context Ctx( /quotation )  
 
 - Lo bueno de esto es que ahora se puede debuggear mazo super bien y guay
 
 POR HACER PARA DEBUGGEAR BIEN:
 
-Note that as the Tomcat server is running within the IDE you can run it in debug mode and put breakpoints in the service code. If you download the source code for SOAP and Tomcat from Apache you can even debug all the way through those levels as well (to do that you will need to add the SOAP and Tomcat source files to your project's source path, remove the corresponding jars from the required librearies and recompile). As a further aid to debugging you can run the TCP/IP Tunnel GUI (as specified in the previous sections) to see the SOAP dialogue as it is happening.
+  Note that as the Tomcat server is running within the IDE you can run it in debug mode and put breakpoints in the service code. If you download the source code for SOAP and Tomcat from Apache you can even debug all the way through those levels as well (to do that you will need to add the SOAP and Tomcat source files to your project's source path, remove the corresponding jars from the required librearies and recompile). As a further aid to debugging you can run the TCP/IP Tunnel GUI (as specified in the previous sections) to see the SOAP dialogue as it is happening.
 
 
 ---------------------------------------------------
 ######## DEPLOY DEL NUEVO SERVICIO CREADO     
 ---------------------------------------------------
 
-- Ejecutar desde cmd:
-   cd C:\soap\tools\soap-2_2
-   mydeployer.bat C:\soap\soapuser-1.0\src\com\soapuser\soap\server\quotation\DeploymentDescriptor.xml
+- Ejecutar desde cmd:  
+   cd C:\soap\tools\soap-2_2  
+   mydeployer.bat C:\soap\soapuser-1.0\src\com\soapuser\soap\server\quotation\DeploymentDescriptor.xml  
 
 - Comprobar que esta el nuevo servicio urn en 
    http://localhost:8080/soap/admin/index.html
 
 
 ---------------------------------------------------
-####### PROBAR DESDE ECLIPSE EL CLIENTE JAVA    
+
+####### PROBAR DESDE ECLIPSE EL CLIENTE JAVA   
+ 
 ---------------------------------------------------
 
 PRUEBA UNO:
 
- Open Run Dialogue
- Java Application (Name: Test WS GetAllQuotions)
- Main Class: com.soapuser.soap.client.quotation.GetAllQuotations
- Program Args: http://localhost:8080/soap/servlet/rpcrouter
+ Open Run Dialogue  
+ Java Application (Name: Test WS GetAllQuotions)  
+ Main Class: com.soapuser.soap.client.quotation.GetAllQuotations  
+ Program Args: http://localhost:8080/soap/servlet/rpcrouter  
 
 
 PRUEBA DOS:
 
- Open Run Dialogue
- Java Application (Name: Test WS SubmitQuotation)
- Main Class: com.soapuser.soap.client.quotation.SubmitQuotation 
- Program Args: http://localhost:8080/soap/servlet/rpcrouter "Kennedy, John F." "Forgive your enemies, but never forget their names."
+ Open Run Dialogue  
+ Java Application (Name: Test WS SubmitQuotation)  
+ Main Class: com.soapuser.soap.client.quotation.SubmitQuotation   
+ Program Args: http://localhost:8080/soap/servlet/rpcrouter "Kennedy, John F." "Forgive your enemies, but never forget their names."  
 
 
 PRUEBA TRES:
 
- Open Run Dialogue
- Java Application (Name: Test WS GetQuotationsByAuthor)
- Main Class: com.soapuser.soap.client.quotation.GetQuotationsByAuthor
- Program Args: http://localhost:8080/soap/servlet/rpcrouter "Wilde, Oscar"
+ Open Run Dialogue  
+ Java Application (Name: Test WS GetQuotationsByAuthor)  
+ Main Class: com.soapuser.soap.client.quotation.GetQuotationsByAuthor  
+ Program Args: http://localhost:8080/soap/servlet/rpcrouter "Wilde, Oscar"  
 
 
 
