@@ -1,10 +1,10 @@
-# RESUMEN INSTALACIÓN TOMCAT + SOAP       
+## RESUMEN INSTALACIÓN TOMCAT + SOAP       
 
  Info obtenida de:                           
  http://www.soapuser.com                 
 
 
-# AL GRANO (si todo va bien)
+## AL GRANO (si todo va bien)
 
 - Extraer la carpeta soap.rar en c:\soap  
 - Abrir Eclipse. Cerrar todos los proyectos.
@@ -57,9 +57,9 @@
 
 -----------------------------------------------------------------------
 
-# SI AL GRANO NO VA BIEN, ESTO ES LO QUE SE DEBE IR COMPROBANDO    
+## SI AL GRANO NO VA BIEN, ESTO ES LO QUE SE DEBE IR COMPROBANDO    
 
-## PARTE SERVIDORA: INSTALACIÓN DE TOMCAT  --
+#### PARTE SERVIDORA: INSTALACIÓN DE TOMCAT  --
 
 - Crear carpeta vacía c:/soap
 
@@ -94,7 +94,7 @@ http://localhost:8080/examples/servlets/index.html
 
 
 ----------------------------------------------
-## INSTALACIÓN DE SOAP EN TOMCAT  
+#### INSTALACIÓN DE SOAP EN TOMCAT  
 ----------------------------------------------
 
 - Meter en c:\soap\tools:
@@ -152,7 +152,7 @@ set CLASSPATH=%CLASSPATH%;C:\soap\tools\xerces-1_2_3\xerces.jar
 
 
 -----------------------------------------------
-### DEPLEGAR UN SERVICIO DE EJEMPLO (DEPLOY) 
+###### DEPLEGAR UN SERVICIO DE EJEMPLO (DEPLOY) 
 -----------------------------------------------
 
 - Para ver los servicios desplegados, ver este fichero (sólo existe si ya hay servicios deplegados):
@@ -201,7 +201,7 @@ pause
 
 
 -----------------------------------------------
-### COMPROBAR UN SERVICIO DE EJEMPLO         
+###### COMPROBAR UN SERVICIO DE EJEMPLO         
 -----------------------------------------------
 
 - Para comprobar el servicio creado hacemos el siguiente script (carga los classpath y ejecuta el java)
@@ -233,7 +233,7 @@ Anytown, NY 12345
 
 
 -------------------------------------------------------
-### INSTALACIÓN DE TcpTunnelGui
+###### INSTALACIÓN DE TcpTunnelGui
 -------------------------------------------------------
 
 Esta utilidad sirve para "espiar" lo que se manda y recibe desde/hacie el servidor/cliente
@@ -266,7 +266,7 @@ pause
 
 
 -----------------------------------------------------
-### ESCRIBIR NUESTROS PROPIOS WEBSERVICE 
+###### ESCRIBIR NUESTROS PROPIOS WEBSERVICE 
             usando ECLIPSE
  EJEMPLO: Quotation Database Service  
        C:\soap\soapuser-1.0          
@@ -324,7 +324,7 @@ pause
 
 
 -------------------------------------------------------
-### ESCRIBIR UN DEPLOYMENT DESCRIPTOR       
+###### ESCRIBIR UN DEPLOYMENT DESCRIPTOR       
     (Descriptor de Despliegue)          
       DeploymentDescriptor.xml          
 -------------------------------------------------------
@@ -386,7 +386,7 @@ Ruta:
 
 
 -------------------------------------------------------------------
-####  Arrancar Tomcat desde Eclipse                              
+########  Arrancar Tomcat desde Eclipse                              
 -------------------------------------------------------------------
 
 - Hay que añadir el deploy del servicio (el servlet) en tomcat modificando el siguiente fichero:
@@ -431,7 +431,7 @@ Note that as the Tomcat server is running within the IDE you can run it in debug
 
 
 ---------------------------------------------------
-#### DEPLOY DEL NUEVO SERVICIO CREADO     
+######## DEPLOY DEL NUEVO SERVICIO CREADO     
 ---------------------------------------------------
 
 - Ejecutar desde cmd:
@@ -443,7 +443,7 @@ Note that as the Tomcat server is running within the IDE you can run it in debug
 
 
 ---------------------------------------------------
-#### PROBAR DESDE ECLIPSE EL CLIENTE JAVA    
+####### PROBAR DESDE ECLIPSE EL CLIENTE JAVA    
 ---------------------------------------------------
 
 PRUEBA UNO:
@@ -477,7 +477,7 @@ PRUEBA TRES:
 
 
 ----------------------------------------------------
-#### ESCRIBIR UN CLIENTE JAVA 
+######## ESCRIBIR UN CLIENTE JAVA 
 ----------------------------------------------------
 
 
