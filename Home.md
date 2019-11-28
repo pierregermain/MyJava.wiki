@@ -1,1 +1,1 @@
-Welcome to the Myjava wiki!
+Welcome to the MyJava wiki!
